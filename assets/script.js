@@ -17,41 +17,48 @@ const slides = [
 	}
 ]
 
-const prev=document.getElementById("left_chevron")
-const next=document.getElementById("right_chevron")
+const prev = document.getElementById("left_chevron")
+const next = document.getElementById("right_chevron")
 
-let bannerimg=document.querySelector(".banner_img")
+let bannerimg = document.querySelector(".banner_img")
 let bannerTitle = document.getElementById("banner_title")
 let bannerSubTitle = document.getElementById("banner_subtitle")
+const dotsContainer = document.querySelector(".dots")
 
 let counter = 0
 
-prev.addEventListener("click", () => {
-  counter--
-  if(counter < 0){
-	counter = slides.length-1
-  }
-  const currentElement=slides[counter]
-  	bannerimg.src = "./assets/images/slideshow/" + currentElement.image
-	bannerTitle.innerHTML = slides[counter].tagLine
+slides.forEach((slide, index) => {
+	const dot = document.createElement("div")
+	dot.classList.add("dot")
+	if (index === 0) dot.classList.add("dot_selected")
+	dotsContainer.appendChild(dot)
+})
+
+function updateDots() {
 	let dots = document.querySelectorAll(".dot")
 	dots.forEach(dot => dot.classList.remove("dot_selected"))
 	dots[counter].classList.add("dot_selected")
-	}
-)
+}
+
+function updateBanner() {
+	const currentElement = slides[counter]
+	bannerimg.src = "./assets/images/slideshow/" + currentElement.image
+	bannerTitle.innerHTML = slides[counter].tagLine
+}
+
+prev.addEventListener("click", () => {
+	counter--
+	if (counter < 0) counter = slides.length - 1
+	updateBanner()
+	updateDots()
+})
 
 next.addEventListener("click", () => {
 	counter++
-  if(counter >= slides.length){
-	counter = 0
-  }
-  const currentElement=slides[counter]
-	bannerimg.src = "./assets/images/slideshow/" + currentElement.image
-	bannerTitle.innerHTML = slides[counter].tagLine
-	let dots = document.querySelectorAll(".dot")
-	dots.forEach(dot => dot.classList.remove("dot_selected"))
-	dots[counter].classList.add("dot_selected")
-	}
-)
+	if (counter >= slides.length) counter = 0
+	updateBanner()
+	updateDots()
+})
+
 
 
